@@ -1,0 +1,9 @@
+.env
+state.db
+logs/
+sessions/
+.venv/
+__pycache__/
+*.pyc
+copilot-token
+artifacts/

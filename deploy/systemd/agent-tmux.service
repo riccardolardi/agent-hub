@@ -1,0 +1,14 @@
+[Unit]
+Description=Dedicated tmux server for agent-hub workers (attach: tmux -L agents attach)
+
+[Service]
+Type=forking
+ExecStart=/usr/bin/tmux -L agents new-session -d -s agents -n hub
+# Keep the server up even if every session/window is closed; the hub recreates the session.
+ExecStartPost=/usr/bin/tmux -L agents set-option -g exit-empty off
+ExecStop=/usr/bin/tmux -L agents kill-server
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

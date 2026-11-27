@@ -1,0 +1,10 @@
+[Unit]
+Description=Nightly agent CLI updates
+
+[Timer]
+OnCalendar=*-*-* 04:00
+RandomizedDelaySec=20m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

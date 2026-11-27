@@ -1,0 +1,13 @@
+[Unit]
+Description=Update the agent CLIs (smoke-tested, rolled back on failure)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/agent-hub
+EnvironmentFile=%h/agent-hub/.env
+Environment=PATH=%h/.local/share/fnm/aliases/default/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/.local/bin/uv run agent-hub-update
+# Waits up to 3h for running work, then installs and smoke-tests each tool.
+TimeoutStartSec=5h

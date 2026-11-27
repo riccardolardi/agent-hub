@@ -1,0 +1,19 @@
+[Unit]
+Description=Agent hub (Telegram orchestrator for coding-agent workers)
+After=network-online.target agent-tmux.service
+Wants=network-online.target agent-tmux.service
+
+[Service]
+WorkingDirectory=%h/agent-hub
+EnvironmentFile=%h/agent-hub/.env
+Environment=PATH=%h/.local/share/fnm/aliases/default/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/.local/bin/uv run agent-hub
+Restart=always
+RestartSec=5
+# The worker watcher pings systemd every few seconds; if the hub's event loop hangs, systemd restarts it.
+# NotifyAccess=all because the pinging python process is a child of `uv run`.
+WatchdogSec=120
+NotifyAccess=all
+
+[Install]
+WantedBy=default.target
