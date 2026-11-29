@@ -17,6 +17,7 @@ dependencies = [
     "mcp>=2.3",
     "python-telegram-bot>=22.8",
     "starlette>=1.9.0",
+    "telegramify-markdown>=1.4.2,<2",
     "uvicorn>=0.54.0",
 ]
 

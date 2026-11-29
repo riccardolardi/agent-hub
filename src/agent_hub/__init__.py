@@ -9,20 +9,25 @@ import tempfile
 
 from telegram import Update
 from telegram.constants import ChatAction
+from telegram.error import BadRequest
 from telegram.ext import Application, CommandHandler, ContextTypes, MessageHandler, filters
 
-from . import artifacts, brain, db, direct, voice, workers
+from . import artifacts, brain, db, direct, fmt, voice, workers
 from .config import ALLOWED_USER_IDS, TELEGRAM_TOKEN
 
 log = logging.getLogger("agent_hub")
-CHUNK = 4000
 
 
 async def _reply(bot, chat_id: int, text: str) -> list[int]:
-    """Send text in Telegram-sized chunks; returns the ids of the messages sent."""
+    """Send Markdown text, formatted and in Telegram-sized chunks; returns the ids of the messages sent."""
     ids = []
-    for i in range(0, len(text), CHUNK):
-        ids.append((await bot.send_message(chat_id, text[i:i + CHUNK])).message_id)
+    for part, entities in fmt.chunks(text):
+        try:
+            msg = await bot.send_message(chat_id, part, entities=entities)
+        except BadRequest as e:  # Telegram rejected the formatting: the text still has to arrive
+            log.warning("formatted send failed (%s); sending without formatting", e)
+            msg = await bot.send_message(chat_id, part)
+        ids.append(msg.message_id)
     return ids
 
 
