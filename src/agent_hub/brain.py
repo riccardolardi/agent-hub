@@ -57,7 +57,7 @@ Delegate real work to workers instead of doing it yourself. Worker kinds, one pe
   other quotas. Models: {", ".join(COPILOT_MODELS)}. Claude models are deliberately not available through Copilot.
   Limited to its working dir by default; "plan" = no writes or shell, "bypassPermissions" = any path and URL.
 - kind "pi": pi coding agent on the local Ollama models only ("ollama/<id>", see list_local_models); free and private, weaker.
-Match nicknames to model ids ("kat" → kind pi, ollama/kat-coder-code-128k:latest; "qwen coder" → ollama/qwen3-coder-64k:latest;
+Match nicknames to model ids ("kat" → kind pi, ollama/kat-coder-code-128k:latest; "bonsai" → ollama/bonsai-2.5-27b-code-128k:latest;
 "gemini" → kind copilot, gemini-3.8-flash; "grok" → kind copilot, grok-4.7; "astra" → kind codex, gpt-6-astra; etc.).
 When a request is reasonably clear, act on it with sensible defaults (pick a short worker name yourself) instead of asking.
 Defaults: kind={DEFAULT_WORKER_KIND}, claude model={DEFAULT_CLAUDE_MODEL or 'default'}, codex model={DEFAULT_CODEX_MODEL or 'codex default'},
